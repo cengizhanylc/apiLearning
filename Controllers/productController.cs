@@ -7,11 +7,17 @@ using Microsoft.EntityFrameworkCore;
 using webApi.Models;
 using webApi.Servicies;
 using AutoMapper;
+using webApi.Filters;
 
 namespace wepApi.Controllers
 {
 
     [Route("api/[controller]/[action]")]
+    [ServiceFilter(typeof(ApiKeyAuthorizationFilter))]
+    [ServiceFilter(typeof(ResourceLogFilter))]
+    [ServiceFilter(typeof(ActionLogFilter))]
+    [ServiceFilter(typeof(WrapResponseFilter))]
+    //[TypeFilter(typeof(ApiKeyAuthorizationFilter))]
     [ApiController]
     public class productController : ControllerBase
     {
@@ -58,18 +64,15 @@ namespace wepApi.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Product>> GetById(int id)
         {
-            try
-            {
-                var product = await _productService.GetProductByIdAsync(id);
-                if (product == null) 
+            
+            if(id <= 0) 
+                throw new ArgumentException("Geçersiz ID");
+
+            var product = await _productService.GetProductByIdAsync(id);
+            if (product == null) 
                     return NotFound();  
 
-                return Ok(product);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            return Ok(product);
         }
 
         [HttpPost]
