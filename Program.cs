@@ -28,7 +28,6 @@ builder.Services.AddScoped<ResourceLogFilter>(); // Registers the ResourceLogFil
 builder.Services.AddScoped<ActionLogFilter>(); // Registers the ActionLogFilter for dependency injection
 builder.Services.AddScoped<WrapResponseFilter>(); // Registers the WrapResponseFilter for dependency injection
 
-
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))); // Registers the AppDbContext with a PostgreSQL database connection
 

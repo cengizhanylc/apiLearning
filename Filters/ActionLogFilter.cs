@@ -7,9 +7,9 @@ namespace webApi.Filters
     {
         private Stopwatch _stopwatch;
 
-        public ActionLogFilter(Stopwatch stopwatch)
+        public ActionLogFilter()
         {
-            _stopwatch = new Stopwatch();
+            //_stopwatch = new Stopwatch();
         }
 
         public void OnActionExecuting(ActionExecutingContext context)
